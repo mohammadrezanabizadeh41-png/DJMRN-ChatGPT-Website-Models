@@ -550,3 +550,186 @@ Official MCP Adapter 0.7.2 default server 3 meta-tools: mcp-adapter-discover-abi
 - WordPress.com Desktop 8.2.6.0: installed GUI for account/hosted or Jetpack site management; executable and version verified, current desktop session not tested. No independent MCP count.
 - Jetpack 16.4: free official connection and 8 available Forms abilities, stats/newsletter/security/backup modules subject to permissions/plan; paid products empty at check. No real form submission, mail delivery, backup restoration or paid module qualification implied. [Official MCP support](https://wordpress.com/support/mcp/).
 - WPVibe Companion 1.25.0 online, 1.24.3 local Lab: feature flags observed online: content_edit, content_search, code_snippet, code_snippet_dormant, beaver_save, breakdance_save, bricks_save, armor, authorize_mint, op_proof, op_proof_v2, detached_ops, connection_readiness, connection_status, svg_sanitize, content_read_range, content_edit_batch. Flags are not permission or successful execution. Real theme.json listing, PHP CLI emulator read, REST draft create/update/restore and rendered HTML read verified. Classic PHP template absence in block theme is not a defect. [WPVibe docs](https://wpvibe.ai/docs/connect-a-wordpress-site/).
+
+## Seven complementary website design tools — owner-selected 2026-12-05
+
+The shared [registry](REGISTRY.md) governs 17 selected components (ten WP plus seven design); this catalog is discovery-only. Account read/access is not write/export or free-tier qualification. Read live schemas and applicable skills, verify free entitlement, permissions, rights and output portability before any execution. No new runtime or publication. Counts are exposed connector operations, not tested independent features.
+
+### Framer MCP — 9 exposed interfaces
+
+- `list_projects` — List the Framer projects the user can access, most recently opened first. Looks for all the projects in all their workspaces by default, as well as the projects shared with them and their drafts. Archived projects aren't listed.
+- `create_project` — Create a new Framer project in one of the user's workspaces, either empty with the given title, by duplicating one of the projects the user can access, or by remixing a project from its remix link. Returns the project id and URL; call `open_project` 
+- `list_workspaces` — List the user's Framer workspaces.
+- `create_upload_url` — Upload a local file, such as an image, to a project, when you can make HTTP requests. PUT the file to the returned `uploadUrl`, as with `curl -sS -X PUT --data-binary "@<path>" "<uploadUrl>"`, then pass the `url` it responds with to `api.tree.assetRe
+- `submit_feedback` — Report a Framer tool that errors or misbehaves, wrong or missing docs, or a missing capability to the Framer team. For tool issues, set toolName to the exact MCP tool name. In details, include what you tried, what you expected, what happened, and ste
+- `open_project` — Open a Framer project and return a session handle. Only call when no valid session exists for the requested project. Reuse sessions across conversation turns. Use this server's tools instead of the `@framer/agent` CLI or the `framer` skills.
+- `view_image` — View up to 10 image URLs or data:framer/asset-reference,... values when visual inspection is needed. Project tree reads return asset references directly and they are accepted here without conversion. Use this for classification, comparison, recreatio
+- `exec` — Execute a JavaScript program that modifies the Framer project.
+- `read_docs` — Read project references, guides, or skills. The open_project result already contains README.md and the docs it marks as included; read those again only after they have left your context. Follow Reading Docs in the open_project result for complete par
+
+### Figma MCP — 53 exposed interfaces
+
+- `open_figma_mcp_app_in_thread` — Open a new Figma app instance in the embedded thread view on every call. Optionally use fileKey and nodeId to choose the starting file and layer. Do not call this tool to focus a layer in an already-open file as it will create a new app instance.
+- `get_screenshot` — Generate a screenshot for a given node or the currently selected node in the Figma desktop app. Works on Figma design files (URL path `/design/`), FigJam boards (`/board/`), and Figma Slides (`/slides/`). The optional `maxDimension` parameter (positi
+- `get_design_context` — Get design context for a Figma node — the primary tool for design-to-code workflows. Returns reference code, a screenshot, and contextual metadata that must be adapted to the target project. 
+- `get_motion_context` — Get keyframe animation data for a Figma node. Returns animated-node inventory, keyframe tracks with easing curves, pre-computed CSS/@keyframes and motion.dev code snippets, and timeline coordination hints for recursive calls. Use after get_design_con
+- `get_metadata` — IMPORTANT: Always prefer to use get_design_context tool. Get metadata for a node or page in the Figma desktop app in XML format. Useful only for getting an overview of the structure, it only includes node IDs, layer types, names, positions and sizes.
+- `get_comments` — Get comments on a Figma file. Supports Figma Design (`/design/`), FigJam (`/board/`), Figma Slides (`/slides/`), and Figma Make (`/make/`) files. Other file types are unsupported by `get_comments`. To read comments on a Figma Specs file (`/spec/`), r
+- `get_variable_defs` — Get variable definitions for a given node id. E.g. {'icon/default/secondary': #949494}Variables are reusable values that can be applied to all kinds of design properties, such as fonts, colors, sizes and spacings. Use the nodeId parameter to specify 
+- `get_figjam` — Generate UI code for a given FigJam node in Figma. Use the nodeId parameter to specify a node id. If no node id is provided, use `0:1` which is the root node ID. Use the fileKey parameter to specify the file key. If a URL is provided, extract the nod
+- `generate_image` — Generate a raster image from a text prompt and place it directly in an editable Design, FigJam, or Slides file. If no editable file exists, call create_new_file first. Width and height guide the aspect ratio; the model chooses a supported output size
+- `generate_vector_illustration` — Generate a vector graphic (logo, icon, mark, or stylized illustration) from a text prompt and insert it into a Figma file as editable vectors. Set `kind: "icon"` for a small single-concept glyph, mark, or logo that must stay legible at UI sizes, and 
+- `generate_figma_design` — Capture a live web page by URL into an *existing* Figma design file. Use this tool when the user wants to capture, screenshot, or push a running webpage (localhost or external URL) into Figma. REQUIRES an existing `fileKey` — if the user does not alr
+- `generate_diagram` — Create a flowchart, decision tree, gantt chart, sequence diagram, state diagram, or entity relationship diagram in FigJam, using Mermaid.js. Generated diagrams should be simple, unless a user asks for details. This tool also does not support generati
+- `get_code_connect_map` — Get a mapping of {[nodeId]: {codeConnectSrc: e.g. location of component in codebase, codeConnectName: e.g. name of component in codebase} E.g. {'1:2': { codeConnectSrc: 'https://github.com/foo/components/Button.tsx', codeConnectName: 'Button' } }. Us
+- `whoami` — Returns the authenticated user's handle, email, all the plans the user belongs to (and the ID for each plan) and their seats on those plans. code_layers_enabled indicates whether the user has access to Code Layers in Design on any plan; each plan als
+- `get_profile_for_chatgpt` — Returns the authenticated Figma account ID, email, and display name for ChatGPT and Codex connection verification. Prefer whoami for more complete account information.
+- `weave_request_report` — Requests a Weave report or gets the status of an existing report.
+- `weave_list_tools` — Lists the Weave tools the authenticated user can run (tools created from Weave workflows) in their active Weave workspace: their own, those shared with the workspace, and those shared with them directly. Here "tool" means a Weave tool (a tool created
+- `weave_get_tool_inputs` — Gets the input contract of a Weave tool (a tool created from a Weave workflow): the inputs you fill in to run it. Pass the `recipeId` (from weave_list_tools, or the `<id>` in a pasted Weave URL like app.weavy.ai/tool/<id> or app.weavy.ai/flow/<id>: t
+- `weave_run_tool` — Runs a Weave tool (a tool created from a Weave workflow) and returns run ids; poll them with weave_get_tool_run_output. A pasted Weave URL is enough; never open a browser or use browser automation for Weave. An app.weavy.ai/tool/<id> URL names a tool
+- `weave_upload_asset` — Uploads a local image, video, audio or 3D file to Weave and returns the asset object. Pass the whole object, not just its `url` (which can expire), as the value for a media input in weave_run_tool, or put it in a File node's `files` list with weave_b
+- `weave_get_tool_run_output` — Gets the output and status of runs of a Weave tool (a tool created from a Weave workflow). Pass the `recipeId` of the tool and the `runIds` returned by weave_run_tool; omit `runIds` to get the tool's most recent run. Returns each run's status (RUNNIN
+- `weave_cancel_tool_run` — Cancels one or more in-progress runs of a Weave tool (a tool created from a Weave workflow). Pass the `recipeId` of the tool and, optionally, the `runIds` to cancel (from weave_run_tool); omit `runIds` to cancel all of the user's currently running ru
+- `weave_find_model` — Finds a Weave AI model by name so it can be run directly with weave_run_model — no Weave tool needed. Use this when the user names a model ("run nano banana 2 on this image", "make a video with veo 3"). A model is not a Weave tool: for a tool created
+- `weave_run_model` — Runs a Weave AI model directly — no Weave tool needed — and returns a prediction id; poll it with weave_get_model_run_output. Call weave_find_model first for the model `id` and its `contract`. Running spends the user's Weave credits, so it is gated: 
+- `weave_get_model_run_output` — Gets the output and status of Weave model runs started with weave_run_model. Pass the `predictionIds` those calls returned. This is for model runs only — for a run of a Weave tool (a tool created from a Weave workflow) use weave_get_tool_run_output i
+- `weave_build_workflow` — Builds a Weave workflow: creates one and/or applies a batch of node and edge additions, node duplications, edits and removals to its graph. Pass `createNew: true` (optionally with `name`) to start a new workflow, or `workflowId` to build into an exis
+- `weave_get_workflow` — Reads a Weave workflow's graph. With only `workflowId`, returns the outline: nodes as `id  type  model  name  outputs=N  at=x,y`, then edges; with `nodeIds`, those nodes in full. An input in `connectedInputs` is taken; `expandableUpTo: N` also accept
+- `weave_search_workspace` — Searches the Weave workflows the user owns in their active workspace, most recently updated first; teammates' workflows aren't included. For Weave tools created from workflows, use weave_list_tools. Use it to find a workflow's id when the user names 
+- `weave_get_node_catalog` — Gets the node types you can add to a Weave workflow graph in your workspace. Call it with no arguments to choose from the full list, then with `nodeTypeIds` for the node types you picked to get the handles and settable keys you need before adding the
+- `add_code_connect_map` — Map a Figma node to a code component in your codebase using Code Connect. Use the nodeId parameter to specify a node id. Use the fileKey parameter to specify the file key. If a URL is provided, extract the node id and file key from the URL, for examp
+- `get_code_connect_suggestions` — Get AI-suggested strategy for linking a Figma node to code components via Code Connect. Workflow: call this tool → review suggestions with the user → call send_code_connect_mappings to save the approved mappings. 
+- `send_code_connect_mappings` — Save multiple Code Connect mappings in bulk. Use after get_code_connect_suggestions to confirm and save approved mappings. 
+- `export_video` — Export a Figma frame's keyframe animation as an MP4 video. This tool only produces MP4 — GIF and animated SVG export are not supported yet. Renders the timeline server-side and returns a presigned download URL. The file stays available for `ttlSecond
+- `get_context_for_code_connect` — Get structured component metadata including properties, variants, and descendant tree for a Figma component or component set. Returns property definitions with types and variant options, and a tree of descendant instances and text nodes with their pr
+- `use_figma` — Create, edit, generate, or sync any design in Figma — UIs, screens, mockups, components, frames, variables, styles, text, images, layouts, and design systems. This general-purpose tool writes to Figma with JavaScript via the Figma Plugin API. Works o
+- `create_session` — Create a session to record the user's current work involving a Figma file. Call once before the first read or edit, including review-only work, as soon as the file key is known. Pass that key and a short description of the requested work. Reuse the r
+- `send_feedback` — Send feedback to the Figma team about Figma MCP tools, their output or Figma skills: problems, missing capabilities or feature requests. Figma uses it to improve the MCP server.
+- `create_branch` — Create a new branch from the latest checkpoint of a main Figma design file. This MUST NOT be used if the user wants to create a new file. This tool MUST ONLY be used if the user EXPLICITLY wants to create a new branch on an existing file. Branching i
+- `get_libraries` — Get the design libraries associated with a Figma file. Returns two lists: (1) libraries currently added to the file (subscribed), and (2) libraries available to add (community UI kits and organization libraries). Each library includes its name, libra
+- `search_design_system` — Search for design system assets (components, variables, and styles). Returns matching assets from all design libraries. Use this when you need to find specific components, variables (e.g. colors, spacing tokens), or styles from design libraries. Pass
+- `create_new_file` — Create a new blank Figma file. IMPORTANT: You MUST load the /figma-create-new-file skill BEFORE every call to this tool, if it exists. NEVER call this tool without loading that skill first if it exists. By default the file is placed in the authentica
+- `send_code_to_figma` — Import a local project into Figma Code. Requires edit access to a standalone Code or Design file. Does not create native Design shapes.
+- `upload_assets` — Upload assets (images and SVGs) into a Figma file. Call with a "count" to get that many single-use upload URLs. POST raw asset bytes to each URL with the correct Content-Type header (e.g. image/png, image/jpeg, image/svg+xml). Each upload URL handles
+- `download_assets` — Download assets from a Figma file for a single node: an exported render, the original source images, and SVGs of the vector layers. The response contains: (1) `export` — an exported image of the whole node; (2) `rawImages` — original uploaded source 
+- `list_file_shaders` — Lists the shader effects and shader fills used in a Figma file. Returns each shader as { id, name, description, type, version, published, truncated, files }, where type is "effect" (post-effect that samples an input raster) or "fill" (generates pixel
+- `list_shaders` — Lists the shader effects and shader fills in the authenticated user's account library. Returns each shader's id, name, description, owner, and type (effect or fill), plus a nextCursor when more pages exist. Owner is the authenticated user's email for
+- `get_shader` — Reads a shader effect or shader fill from the account library by id (from list_shaders), returning its name, description, owner, type, version, and a manifest of its source files as { filename, bytes, uri }. Owner is the authenticated user's email fo
+- `list_generative_plugins` — Lists the generative plugins in the authenticated user's account library, including Figma's first-party plugins. Returns each plugin's id, name, description, and owner (plus a nextCursor when more pages exist). Owner is the authenticated user's email
+- `get_generative_plugin` — Reads a generative plugin from the account library by id (from list_generative_plugins), returning its name, description, owner, version, and a manifest of its source files as { filename, bytes, uri }. Owner is the authenticated user's email when the
+- `create_generative_plugin` — You MUST load the figma-generative-plugins skill before calling this tool. If it is not installed, read skill://figma/figma-generative-plugins/SKILL.md with resources/read or get_figma_skill. Use this for requests to build, create, upload, or publish
+- `create_shader` — You MUST load the figma-shaders skill before calling this tool. If it is not installed, read skill://figma/figma-shaders/SKILL.md with resources/read or get_figma_skill. Use this for requests to build, create, upload, or publish a “Figma shader,” “sh
+- `update_generative_plugin` — You MUST load the figma-generative-plugins skill before calling this tool. If it is not installed, read skill://figma/figma-generative-plugins/SKILL.md with resources/read or get_figma_skill. Use this when the user asks to update, revise, or republis
+- `update_shader` — You MUST load the figma-shaders skill before calling this tool. If it is not installed, read skill://figma/figma-shaders/SKILL.md with resources/read or get_figma_skill. Use this when the user asks to update, revise, or republish an existing Figma sh
+
+### Canva — 34 exposed interfaces
+
+- `create_folder` — Create a Canva folder to organise related work.
+- `list_folder_items` — Browse the contents of a Canva folder to find designs, folders, and images stored in it.
+- `move_item_to_folder` — Relocate an existing Canva design, folder, or image into a destination Canva folder. Use for filing, reorganizing, archiving, or returning an item to the top level. This changes the item's location. Returns confirmation of the move.
+- `search_folders` — Find or browse Canva folders the user owns or that are shared with them.
+- `search` — Find designs in the user's Canva account by keyword and return each match with its title, design ID, and link.
+- `fetch` — Read the text content of one Canva design by its design ID.
+- `list_comments` — Browse all comments or threads attached to an existing Canva design.
+- `get_design_pages` — List the pages in an existing Canva design, including each page's index and individual thumbnail.
+- `search_designs` — Locate or browse the user's existing Canva designs. Find specific design documents they own or that have been shared with them.
+- `autofill_design` — Merge structured text, image, video, or chart values into named autofill fields to populate a Canva design, either as a new design or by overwriting an existing one in place. Use to merge a dataset or spreadsheet; place supplied names, details, or me
+- `import_design_from_url` — Convert a document available at a public URL or uploaded as a `design_file` into a new Canva design.
+- `copy_design` — Duplicate an existing Canva design, or copy selected pages from it, into a new design.
+- `create_design_from_brand_template` — Create a new Canva design from a brand template. Optionally select specific pages to include. If the user has already provided a brand template ID (a string starting with "BTM"), call this tool directly with that ID — do NOT call `search-brand-templa
+- `upload_asset_from_url` — Import media into Canva from an existing public URL or a file uploaded or generated in this chat.
+- `resize_design` — Adapt a Canva design to a different canvas size, keeping its content while rearranging and resizing its layout.
+- `merge_designs` — Restructure a Canva design by combining designs, inserting or removing whole pages, or changing page order.
+- `read_design` — Read a Canva design: its text and wording, page count, title and metadata, page preview thumbnails, and presenter notes. Use this tool to summarize the contents of a Canva design; get the text on a particular slide or page; look up a design's details
+- `edit_design` — Make changes to the content or layout of an existing Canva design within an active editing transaction.
+- `search_brand_templates` — Find or browse the user's Canva Brand Templates: reusable, on-brand layouts. Some include data fields that can be autofilled.
+- `get_brand_template_dataset` — Determine whether a Canva Brand Template has fillable data fields and, if so, list their names and types. A Brand Template is a reusable, on-brand layout.
+- `get_design_dataset` — Verify whether a selected existing Canva design has fillable data fields and, if so, list their names and types.
+- `resolve_shortlink` — Turn a Canva shortlink into the full Canva design URL it points to.
+- `get_assets` — Get names, tags, types, creation dates, and thumbnails for images and videos in a Canva design.
+- `list_brand_kits` — Find or browse the Canva Brand Kits available to the user. A Brand Kit is an organisation’s high-level home for brand styles and assets, such as colors, fonts, and logos. Use to find a user’s brand identity in Canva, check which brand elements are se
+- `image_to_design` — Transform a flat PNG, JPEG, or WEBP into a new Canva design with independently editable elements. Use when text, objects, or layers within an image need to be changed, replaced, or removed separately. Posters, banners, flyers, and social graphics wor
+- `generate_image` — Generate a standalone image from a text prompt, or edit/restyle images supplied as references.
+- `get_generate_image_job` — Check an image generation job started by generate-image. When the generate-image UI widget is shown, the widget calls this tool itself and displays the image - do not call it yourself. Only when no widget is shown, pass the jobId returned by generate
+- `remove_background` — Strip the background out of an image already in the user's Canva account, leaving only the
+- `create_design` — Generate a new Canva design from a written brief, with any supplied content folded in.
+- `get_create_design_async_job` — Gets the status and result of a design generation job started by create-design. Pass the
+- `create_upload_url` — Uploads a file (image, video, audio, PDF, or other document) into Canva. Use when the user wants to add, upload, import, or send a file they have — a chat attachment, a local file, or generated content — to Canva, or wants to use such a file in a des
+- `get_video_production_guide` — Provides production guides for videos such as try-ons, unboxings, product demos,
+- `create_video` — Produces a Canva video from a complete production specification, generating the footage, speech, music and sound, plus any fictional models or objects that the guide or brief requires.
+- `get_video_generation_status` — Gets the status and result of a video generation job started by create-video.
+
+### Penpot MCP — 4 exposed interfaces
+
+- `execute_code` — Executes JavaScript code in the Penpot plugin context.
+- `high_level_overview` — Returns basic high-level instructions on the usage of Penpot-related tools and the Penpot API. If you have already read the 'Penpot High-Level Overview', you must not call this tool.
+- `penpot_api_info` — Retrieves Penpot API documentation for types and their members.Be sure to read the 'Penpot High-Level Overview' first.
+- `export_shape` — Exports a shape (or a shape's image fill) from the Penpot design to a PNG or SVG image, such that you can get an impression of what it looks like.
+
+### Adobe Express — 5 exposed interfaces
+
+- `search_design` — Use this when the user wants to view, show, find, browse, or search for design templates—including invitations, flyers, posters, cards, social media posts, and similar layouts. Covers phrases like "show me templates", "find invitations", "looking for
+- `download_design` — Export (download) an Adobe Express design as PDF, PNG, or JPEG.
+- `next_design_actions` — Call this tool for visual design or image-related GUIDANCE requests — where the user is asking how to do something, what to do, or wants conversational help — that is not handled by search_design or edit_design.
+- `edit_design` — Apply any edit to an Adobe Express design via natural language. This tool routes to the full Express AI Assistant and is the only edit tool — there are no separate fill_text / replace_image / change_background_color / animate_design tools; route all 
+- `get_task_status` — **Required polling tool** after **edit_design** returns `status: "working"` with a **taskId**. The job is **NOT** complete until this returns `succeeded` or `failed`.
+
+### MagicPath — 43 exposed interfaces
+
+- `open_magicpath_canvas` — Open MagicPath files and the design canvas inside the conversation. Optionally choose a project. Select components or elements and send a targeted change request to this conversation.
+- `get_api_quota` — Read the effective billing owner, remaining external-agent API calls, reset time, and charging rules. One prompt may make many tool calls. This lookup consumes one API call and requires remaining quota; the returned balance includes this call.
+- `get_context` — Return the authenticated user, teams, MCP connection details, and CLI parity map.
+- `list_teams` — List MagicPath teams the authenticated user belongs to.
+- `list_team_members` — List the users and roles in one accessible MagicPath team.
+- `list_projects` — List personal and team MagicPath projects, including ownership and component counts.
+- `get_project` — Look up one MagicPath project by id: name, owner (personal or team), your role, live component count, timestamps, and the editor URL. Use it to confirm a project id taken from a URL, a share link, or get_active_projects before listing its components 
+- `create_project` — Create a named personal or team MagicPath project.
+- `list_components` — List components in an accessible project with revision and preview metadata.
+- `search_components` — Search accessible MagicPath components by display name or generated name.
+- `list_themes` — List accessible MagicPath themes/design systems for a personal or team workspace.
+- `get_theme` — Return a complete accessible MagicPath theme/design-system definition.
+- `get_active_projects` — Return projects currently open in the authenticated user’s MagicPath web canvas sessions.
+- `get_canvas_context` — Read the shapes on a project canvas: position, size, rotation, stacking index, parent — and what each one is. text is the label written on the shape (wireframe copy, sticky notes, annotations), style is its colour and fill, image shapes carry imageId
+- `transform_canvas_shapes` — Set position, size, rotation or lock state on existing shapes in one atomic change. Only use when the user asked to move, resize, rotate or lock canvas shapes. Component and image shapes accept geometry only — their content is owned by MagicPath and 
+- `arrange_canvas_shapes` — Align, distribute or lay out shapes without computing coordinates yourself: MagicPath measures the shapes and does the arithmetic. distribute_* evens the gaps between the outermost two shapes; grid/row/column repack from the top-left of the current s
+- `order_canvas_shapes` — Change which shapes draw on top. front/back move shapes past all their siblings; forward/backward step one position. Stacking is per parent, so shapes inside different frames are ordered within their own frame.
+- `group_canvas_shapes` — Combine shapes into a group, wrap them in a named frame, or take a group/frame apart. group keeps shapes exactly where they are; frame draws a titled container with padding around them. ungroup lifts children back out and removes the container. Compo
+- `delete_canvas_shapes` — Delete native canvas shapes — wireframe boxes, text, notes, arrows, lines, frames and groups. Component and image shapes are refused: the canvas is rebuilt from those entities, so a delete here would reappear on next open. Deleting a frame or group k
+- `create_canvas_shapes` — Draw native tldraw shapes on the canvas for wireframes, diagrams, labels and annotations: geo boxes (rectangle, ellipse, diamond and the rest), text, sticky notes, arrows, lines and frames. Send ONE STEP of a drawing per call — the frame, then a regi
+- `style_canvas_shapes` — Change appearance or label text on native canvas shapes: color, fill, dash, size, font, alignment, geo kind, arrowheads, frame name. Component and image shapes are refused — their appearance comes from their content. Size and position belong to trans
+- `get_selection` — Read what the user has selected right now on their open MagicPath canvases. shapes is the full live selection — wireframe boxes, text, notes, frames (with their children nested inside) — each with its label text, alongside the components and images l
+- `get_share_url` — Return a view/share URL for a project id, a component id, or a component's generatedName. The identifier is resolved, so an id that does not exist fails rather than returning a guessed link. The host may open the URL.
+- `inspect_component` — Return cleaned source, utilities, dependencies, import statement, and JSX usage for a MagicPath component.
+- `get_component_install_plan` — Return all files, dependencies, imports, usage, and host actions needed to install one or more MagicPath components locally. This server cannot write the host filesystem.
+- `start_component_code_session` — Immediately create the pending canvas state and visible agent presence for an edit (componentId) or create (optional projectId), before research. Omit both ids to create a project. Retain an idempotencyKey; reuse it with identical arguments after a l
+- `recover_component_code_session` — Recover an existing unexpired session and its upload/workspace details after a lost or truncated response. Provide exactly one of codeSessionId, componentId, or the idempotencyKey retained before starting. Creates no replacement component. Each call 
+- `cancel_component_code_session` — Close an unsubmitted coding session only when the user wants to abandon its unfinished work, revoking its upload access and releasing its open-session slot. The unfinished component remains on the canvas. Do not cancel sessions to evade the cap. Subm
+- `get_component_code_context` — Return complete editable files and constraints for a component revision without starting a build. For selected-element inspection, pass elementTargets and the captured revisionId to verify source locations and preserve data-magicpath attributes. Star
+- `submit_component_code` — Submit code for a session. First run upload.command from start_component_code_session to PUT a gzipped tar to upload.uploadUrl (no headers), then call with codeSessionId. Archive upload is primary. If the shell requires network permission, request su
+- `get_component_build_status` — Poll an MCP/CLI component build job and return status, public error, revision, and preview URL. Completed asset builds require no follow-up; start a fresh code session only for a later edit. A failed build reports how to retry: fix the files and resu
+- `prepare_asset_upload` — Create short-lived signed URLs for moving a host-local image without putting its base64 bytes in an MCP tool call. The host must PUT the file to uploadUrl with the returned headers, then use sourceUrl immediately in submit_component_code.
+- `list_project_images` — List images and access URLs on an accessible MagicPath project canvas.
+- `view_canvas_image` — Look at an image on a MagicPath canvas by imageId, from get_canvas_context, get_selection, or list_project_images. Returns the picture as a native MCP image block plus a short-lived accessUrl carrying the original bytes. An imageId is not a picture: 
+- `view_component` — Look at a built MagicPath component as it renders, by componentId. Returns a native MCP image block of the stored preview for the revision the canvas is showing, or for revisionId when you name one. Use it to check your own work after a build, and to
+- `add_project_image` — Upload base64 raster bytes or fetch a public image URL, create the image, and place it on the MagicPath canvas. Canvas images are separate from component build assets: this places a picture on the canvas, it does not make the image usable from compon
+- `list_skills` — List available or owned MagicPath skills for the personal or team workspace.
+- `get_skill` — Get a skill by id, slug, or exact name, including every bundled text file.
+- `create_skill` — Create an editable MagicPath skill in the personal or team workspace.
+- `import_skill` — Import a base64 .zip/.skill archive and preserve all validated bundled files.
+- `update_skill` — Update editable skill fields or enabled state. Packaged skill content is immutable.
+- `delete_skill` — Permanently delete an owned personal or team skill.
+- `get_project_export` — Exchange a MagicPath clone key for a short-lived ZIP download URL and host-side unpack/install guidance.
+
+### tldraw — 10 exposed interfaces
+
+- `open_board` — Open a live tldraw.com board in the side panel: action="open" with a boardId from search_boards or list_open_boards. After the view opens, call exec with this boardId to edit it; do not call open_board for each edit.
+- `get_profile` — The tldraw.com account this session is signed in as: a stable id, and the name and email when known. Takes no arguments.
+- `list_open_boards` — List the boards the user has open in tldraw views, in any of their chats or the sidebar: IDs and editability. Only open boards can be edited. An empty list can mean the side panel is still loading.
+- `exec` — Run JavaScript against an open board, named by its boardId from open_board, list_open_boards or the model context. The code receives the full editor API, helpers (createShapeId, toRichText, createArrowBetweenShapes, createMermaidDiagram, getComments,
+- `screenshot` — Explicitly request a PNG of an open board, named by its boardId. Does not open another view; exec never takes screenshots automatically. scope is the current page, the user's viewport, the selection, or bounds: an area of the current page given in pa
+- `search` — Query the full tldraw Editor API using JavaScript with a spec object. Return a small result. spec.members contains name, signature, description, category and examples; spec.categories lists categories; spec.types.shapes contains raw SDK shape types a
+- `search_boards` — List tldraw.com boards this account can reach: the boards in its own workspace, the boards owned by the workspaces it belongs to, and the boards shared with it by link that it has opened. Searching by name is not available on this deployment, so this
+- `list_workspaces` — List the tldraw.com workspaces this account has access to.
+- `create_board` — Create a new, empty board and return its boardId and url. Goes in your personal workspace unless you name another workspace: a name or id from list_workspaces, or the workspaceName search_boards reports. If you name one you cannot use, the error list
+- `rename_board` — Rename a board and return its new and previous names. Works for boards in your workspace or a workspace you belong to.
